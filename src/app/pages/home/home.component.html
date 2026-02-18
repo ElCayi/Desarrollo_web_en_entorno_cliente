@@ -1,0 +1,17 @@
+<h2>Listado de Series</h2>
+
+@if (loading) {
+  <p>Cargando series...</p>
+}
+
+@if (!loading && series.length === 0) {
+  <p>No hay series disponibles.</p>
+}
+
+@for (serie of series; track serie.id ?? serie.title) {
+  <div>
+    <h3>{{ serie.title }}</h3>
+    <p>Canal: {{ serie.channel }}</p>
+    <p>Puntuación: {{ serie.rating }}</p>
+  </div>
+}

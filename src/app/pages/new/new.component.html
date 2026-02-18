@@ -1,0 +1,34 @@
+<h2>Nueva Serie</h2>
+
+@if (createdId !== null) {
+  <p>Serie creada con id: {{ createdId }}</p>
+  <p>Redirigiendo al listado...</p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="title">Título</label>
+      <input id="title" type="text" formControlName="title">
+      @if (form.get("title")?.invalid && form.get("title")?.touched) {
+        <small>El título es obligatorio y debe tener al menos 3 caracteres.</small>
+      }
+    </div>
+
+    <div>
+      <label for="channel">Canal</label>
+      <input id="channel" type="text" formControlName="channel">
+      @if (form.get("channel")?.invalid && form.get("channel")?.touched) {
+        <small>El canal es obligatorio.</small>
+      }
+    </div>
+
+    <div>
+      <label for="rating">Puntuación</label>
+      <input id="rating" type="number" formControlName="rating">
+      @if (form.get("rating")?.invalid && form.get("rating")?.touched) {
+        <small>La puntuación debe estar entre 0 y 10.</small>
+      }
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Crear Serie</button>
+  </form>
+}
